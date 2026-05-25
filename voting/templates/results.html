@@ -1,0 +1,107 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Election Results</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #2cbb89;
+            text-align: center;
+        }
+
+        h1 {
+            margin-top: 30px;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 50px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            width: 220px;
+            background: rgb(154, 15, 15);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0px 4px 10px rgba(133, 87, 87, 0.2);
+            text-align: center;
+        }
+
+        .card img {
+            width: 120px;
+            height: 120px;
+            object-fit: contain;
+            margin-bottom: 15px;
+            border-radius: 10px;
+        }
+
+        .name {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: white;
+        }
+
+        .vote-box {
+            background-color: #3ac03a;
+            padding: 10px;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .back-btn {
+            margin-top: 40px;
+            display: inline-block;
+            padding: 10px 20px;
+            background: #333333;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Sarpanch Election Results</h1>
+
+<div class="container">
+
+{% for candidate in candidates %}
+    <div class="card">
+
+        {% if candidate.name == "rajesh kumar" %}
+            <img src="https://i.pinimg.com/736x/eb/7f/96/eb7f969b55e3c35557d093b5c13cf89d.jpg">
+        {% elif candidate.name == "vasavi" %}
+            <img src="https://images.mid-day.com/images/images/2023/dec/congress_d.jpg">
+        {% elif candidate.name == "anil varma" %}
+            <img src="https://wallpapers.com/images/hd/bjp-background-cn7djpbmlrrmpscl.jpg">
+        {% else %}
+            <img src="https://wallpaperaccess.com/full/3239021.jpg">
+        {% endif %}
+
+        <div class="name">
+            {{ candidate.name }}
+        </div>
+
+        <div class="vote-box">
+            {{ candidate.votes }} Votes
+        </div>
+
+    </div>
+{% endfor %}
+
+</div>
+
+<br>
+
+<a href="{% url 'vote' %}" class="back-btn">Back to Vote</a>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Vote Page</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #1e3c72, #2a5298);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .vote-container {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            width: 350px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        h1 {
+            margin-bottom: 25px;
+        }
+
+        .candidate {
+            text-align: left;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        input[type="radio"] {
+            margin-right: 10px;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #982a7b;
+            color: rgb(178, 176, 53);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #1e3c72;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="vote-container">
+
+    <h1>Vote for Your Candidate</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {% for candidate in candidates %}
+            <div class="candidate">
+                <input type="radio" name="candidate" value="{{ candidate.id }}">
+                {{ candidate.name }}
+            </div>
+        {% endfor %}
+
+        <button type="submit">Submit Vote</button>
+        <script>
+    window.history.forward();
+    function noBack() {
+        window.history.forward();
+    }
+</script>
+    </form>
+
+</div>
+
+</body>
+</html>

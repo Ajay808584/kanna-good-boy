@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Face Authentication</title>
+</head>
+<body>
+    <h2>Face Authentication</h2>
+
+    {% if error %}
+        <p style="color:red;">{{ error }}</p>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+        <input type="text" name="otp" placeholder="Enter Face Code" required>
+        <button type="submit">Verify</button>
+    </form>
+</body>
+</html>
